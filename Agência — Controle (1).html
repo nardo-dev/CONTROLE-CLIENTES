@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agência — Controle</title>
+<style>
+:root{--bg:#050304;--tx:#fff;--mut:rgba(255,255,255,.6);--gb:rgba(255,255,255,.17);--bo:#8c1230;--bo2:#c42a52;--ok:#4ade80;--warn:#fbbf24;--bad:#ff6b81;--inp:rgba(0,0,0,.35);--sh:0 12px 40px rgba(0,0,0,.5);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root{--bg:#f7f1f3;--tx:#16090d;--mut:rgba(22,9,13,.6);--gb:rgba(255,255,255,.95);--inp:rgba(255,255,255,.7);--ok:#15803d;--warn:#b45309;--bad:#be123c;--sh:0 12px 40px rgba(120,20,50,.16);color-scheme:light}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(520px 420px at 8% 0%,rgba(140,18,48,.8),transparent 70%),radial-gradient(460px 460px at 105% 42%,rgba(196,42,82,.38),transparent 70%),radial-gradient(520px 420px at 0% 100%,rgba(110,10,35,.65),transparent 70%)}
+@media(prefers-color-scheme:light){body::before{opacity:.35}}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04));backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--gb);border-radius:26px;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.05)}
+.wrap{max-width:880px;margin:0 auto;padding:26px 16px 130px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+h1{font-size:30px;letter-spacing:-.03em;margin:0;font-weight:700}
+h2{font-size:18px;letter-spacing:-.02em;margin:26px 4px 12px;font-weight:650}
+.sub{color:var(--mut);font-size:13px}
+.btn{border:0;cursor:pointer;color:#fff;font:600 14px inherit;font-family:inherit;padding:11px 18px;border-radius:999px;background:linear-gradient(180deg,var(--bo2),var(--bo));box-shadow:0 6px 18px rgba(140,18,48,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:active{transform:scale(.97)}
+.ghost{background:rgba(255,255,255,.1);color:var(--tx);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);border:1px solid var(--gb)}
+.sm{padding:7px 13px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.kpi{padding:16px}
+.kpi b{display:block;font-size:22px;letter-spacing:-.02em;margin-top:6px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{padding:15px 16px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.top strong{font-size:16px}
+.val{font-weight:700;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--gb);background:rgba(255,255,255,.08)}
+.pago{color:var(--ok)}.atrasado{color:var(--bad)}.pendente{color:var(--warn)}
+.exec{color:var(--ok)}.and{color:var(--warn)}.nao{color:var(--mut)}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px}
+.chip{flex:none;cursor:pointer;color:var(--tx);font:500 13px inherit;font-family:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--gb);background:rgba(255,255,255,.07)}
+.chip.on{background:linear-gradient(180deg,var(--bo2),var(--bo));color:#fff;border-color:transparent}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px;padding:16px 16px 12px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:11px;color:var(--mut)}
+.bar i{width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--bo2),var(--bo));min-height:4px}
+.empty{padding:34px 20px;text-align:center;color:var(--mut)}
+.empty .btn{margin-top:14px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:6px;border-radius:999px;z-index:5;width:min(440px,calc(100% - 24px))}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:600 13px inherit;font-family:inherit;padding:11px 4px;border-radius:999px;cursor:pointer}
+nav button.on{color:#fff;background:linear-gradient(180deg,var(--bo2),var(--bo));box-shadow:0 4px 14px rgba(140,18,48,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.ov{align-items:center}}
+.sheet{width:100%;max-width:460px;padding:22px;max-height:88vh;overflow:auto;background:linear-gradient(135deg,rgba(60,10,25,.82),rgba(15,8,10,.88))}
+@media(prefers-color-scheme:light){.sheet{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(250,235,240,.92))}}
+.sheet h3{margin:0 0 14px;font-size:20px;letter-spacing:-.02em}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;font:16px inherit;font-family:inherit;color:var(--tx);background:var(--inp);border:1px solid var(--gb);border-radius:14px;padding:12px 14px;outline:0}
+input:focus,select:focus{border-color:var(--bo2);box-shadow:0 0 0 3px rgba(196,42,82,.3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:15px;color:var(--tx)}
+.chk input{width:22px;height:22px;accent-color:var(--bo2)}
+.foot{display:flex;gap:10px;margin-top:20px}.foot .btn{flex:1}
+:focus-visible{outline:2px solid var(--bo2);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap"><header><div><h1 id="t">Painel</h1><div class="sub" id="s"></div></div><button class="btn" id="add" onclick="addNew()">+ Novo</button></header><main id="m"></main></div>
+<nav class="glass" id="nav"></nav>
+<div id="ov"></div>
+<script>
+const $=s=>document.querySelector(s);
+let S={clients:[],projects:[]},V='dash',PF='todos',FF='todos',DB=null,LOADED=false;
+const wr=p=>p.catch(()=>alert('Não foi possível salvar. Peça ao dono do app acesso de Contribuidor ou Editor.'));
+const ERR='<div class="glass empty">Não foi possível carregar os dados. Abra o link logado na sua conta do Claude e tente de novo.</div>';
+const uid=()=>Math.random().toString(36).slice(2,10);
+const brl=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const iso=d=>d.toISOString().slice(0,10);
+const today=()=>iso(new Date());
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const fd=d=>d?d.split('-').reverse().join('/'):'—';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cl=id=>S.clients.find(c=>c.id===id);
+const cn=id=>(cl(id)||{nome:'Sem cliente'}).nome;
+const ps=p=>p.pago?'pago':(p.venc&&p.venc<today()?'atrasado':'pendente');
+const PL={pago:'Pago',pendente:'Pendente',atrasado:'Atrasado'};
+const EL={nao:'Não executado',and:'Em andamento',exec:'Executado'};
+const sum=a=>a.reduce((t,p)=>t+Number(p.valor||0),0);
+const NAV=[['dash','Painel'],['proj','Projetos'],['fin','Financeiro'],['cli','Clientes']];
+function go(v){V=v;render();scrollTo(0,0)}
+function addNew(){V==='cli'?formC():formP()}
+function render(){
+ $('#nav').innerHTML=NAV.map(n=>`<button class="${V===n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]}</button>`).join('');
+ $('#t').textContent=NAV.find(n=>n[0]===V)[1];
+ $('#s').textContent={dash:'Visão geral da agência',proj:'Execução e pagamento de cada trabalho',fin:'Quem pagou e quem ainda deve',cli:'Sua carteira de clientes'}[V];
+ $('#add').textContent=V==='cli'?'+ Cliente':'+ Projeto';
+ $('#m').innerHTML=LOADED?{dash,proj,fin,cli}[V]():'<div class="glass empty">Carregando…</div>';
+}
+function chips(cur,opts,fn){return `<div class="chips">${opts.map(o=>`<button class="chip ${cur===o[0]?'on':''}" onclick="${fn}('${o[0]}')">${o[1]}</button>`).join('')}</div>`}
+function emptyBox(msg,btn){return `<div class="glass empty">${msg}<br>${btn}</div>`}
+function dash(){
+ if(!S.clients.length&&!S.projects.length)return emptyBox('Comece cadastrando seu primeiro cliente e projeto.',`<button class="btn" onclick="formC()">Cadastrar cliente</button> <button class="btn ghost" onclick="demo()">Ver exemplo</button>`);
+ const mk=today().slice(0,7),P=S.projects;
+ const rec=sum(P.filter(p=>p.pago&&(p.dataPago||'').startsWith(mk)));
+ const aRec=sum(P.filter(p=>!p.pago)),atr=sum(P.filter(p=>ps(p)==='atrasado'));
+ const k=(l,v,c='')=>`<div class="glass kpi"><span class="sub">${l}</span><b class="${c}">${v}</b></div>`;
+ const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);months.push([iso(d).slice(0,7),d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','')])}
+ const vals=months.map(m=>sum(P.filter(p=>p.pago&&(p.dataPago||'').startsWith(m[0])))),mx=Math.max(...vals,1);
+ const c=s=>P.filter(p=>p.status===s).length;
+ return `<div class="grid">${k('Recebido no mês',brl(rec),'pago')}${k('A receber',brl(aRec),'pendente')}${k('Em atraso',brl(atr),atr?'atrasado':'')}${k('Clientes',S.clients.length)}</div>
+ <h2>Recebido nos últimos 6 meses</h2><div class="glass bars">${months.map((m,i)=>`<div class="bar"><span>${vals[i]?brl(vals[i]).replace(/\s/g,' ').replace(',00',''):''}</span><i style="height:${Math.max(vals[i]/mx*70,3)}%"></i>${m[1]}</div>`).join('')}</div>
+ <h2>Projetos</h2><div class="grid">${k('Não executados',c('nao'),'nao')}${k('Em andamento',c('and'),'and')}${k('Executados',c('exec'),'exec')}${k('Total',P.length)}</div>`;
+}
+function projCard(p,fin){
+ const s=ps(p);
+ return `<div class="glass item"><div class="top"><div><strong>${esc(p.nome)}</strong><div class="sub">${esc(cn(p.clientId))}</div></div><span class="val">${brl(p.valor)}</span></div>
+ <div class="meta"><span class="pill ${p.status}">${EL[p.status]}</span><span class="pill ${s}">${PL[s]}</span><span class="sub">Vence ${fd(p.venc)}${p.pago?` · pago em ${fd(p.dataPago)}`:''}</span></div>
+ <div class="acts"><button class="btn sm" onclick="tog('${p.id}')">${p.pago?'Marcar como não pago':'Marcar como pago'}</button>${fin?'':`<button class="btn sm ghost" onclick="formP('${p.id}')">Editar</button><button class="btn sm ghost" onclick="delP('${p.id}')">Excluir</button>`}</div></div>`;
+}
+function proj(){
+ const L=S.projects.filter(p=>PF==='todos'||p.status===PF).sort((a,b)=>(a.venc||'').localeCompare(b.venc||''));
+ return chips(PF,[['todos','Todos'],['nao','Não executados'],['and','Em andamento'],['exec','Executados']],'setPF')+(L.length?`<div class="list">${L.map(p=>projCard(p)).join('')}</div>`:emptyBox('Nenhum projeto aqui ainda.',`<button class="btn" onclick="formP()">Novo projeto</button>`));
+}
+function fin(){
+ const P=S.projects,L=P.filter(p=>FF==='todos'||ps(p)===FF).sort((a,b)=>(a.venc||'').localeCompare(b.venc||''));
+ const k=(l,v,c)=>`<div class="glass kpi"><span class="sub">${l}</span><b class="${c}">${brl(v)}</b></div>`;
+ return `<div class="grid">${k('Total contratado',sum(P),'')}${k('Pago',sum(P.filter(p=>p.pago)),'pago')}${k('Pendente',sum(P.filter(p=>ps(p)==='pendente')),'pendente')}${k('Atrasado',sum(P.filter(p=>ps(p)==='atrasado')),'atrasado')}</div>
+ <h2>Pagamentos</h2>`+chips(FF,[['todos','Todos'],['pago','Pagos'],['pendente','Pendentes'],['atrasado','Atrasados']],'setFF')+(L.length?`<div class="list">${L.map(p=>projCard(p,1)).join('')}</div>`:emptyBox('Nenhum pagamento nesta lista.',''));
+}
+function cli(){
+ if(!S.clients.length)return emptyBox('Nenhum cliente cadastrado.',`<button class="btn" onclick="formC()">Cadastrar cliente</button>`);
+ return `<div class="list">${S.clients.map(c=>{const P=S.projects.filter(p=>p.clientId===c.id);return `<div class="glass item"><div class="top"><div><strong>${esc(c.nome)}</strong><div class="sub">${esc(c.nicho||'')}${c.nicho&&c.contato?' · ':''}${esc(c.contato||'')}</div></div><span class="pill">${P.length} projeto${P.length===1?'':'s'}</span></div>
+ <div class="meta"><span class="pill">Contratado ${brl(sum(P))}</span><span class="pill pago">Pago ${brl(sum(P.filter(p=>p.pago)))}</span><span class="pill pendente">Falta ${brl(sum(P.filter(p=>!p.pago)))}</span></div>
+ <div class="acts"><button class="btn sm ghost" onclick="formC('${c.id}')">Editar</button><button class="btn sm ghost" onclick="delC('${c.id}')">Excluir</button></div></div>`}).join('')}</div>`;
+}
+function setPF(v){PF=v;render()}function setFF(v){FF=v;render()}
+function tog(id){const p=S.projects.find(x=>x.id===id);if(p)wr(DB.doc('projects/'+id).update({pago:!p.pago,dataPago:!p.pago?today():''}))}
+function delP(id){if(confirm('Excluir este projeto?'))wr(DB.doc('projects/'+id).delete())}
+function delC(id){if(confirm('Excluir este cliente e todos os projetos dele?')){S.projects.filter(p=>p.clientId===id).forEach(p=>wr(DB.doc('projects/'+p.id).delete()));wr(DB.doc('clients/'+id).delete())}}
+function modal(h){$('#ov').innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="glass sheet">${h}</div></div>`}
+function closeM(){$('#ov').innerHTML=''}
+function formC(id){
+ const c=cl(id)||{};
+ modal(`<h3>${id?'Editar cliente':'Novo cliente'}</h3><label>Nome</label><input id="fn" value="${esc(c.nome)}"><label>Nicho ou segmento</label><input id="fk" value="${esc(c.nicho)}"><label>WhatsApp ou e-mail</label><input id="fc" value="${esc(c.contato)}">
+ <div class="foot"><button class="btn ghost" onclick="closeM()">Cancelar</button><button class="btn" onclick="saveC('${id||''}')">Salvar cliente</button></div>`);
+}
+function saveC(id){
+ const nome=$('#fn').value.trim();if(!nome){$('#fn').focus();return}
+ const d={nome,nicho:$('#fk').value.trim(),contato:$('#fc').value.trim()};
+ wr(DB.doc('clients/'+(id||uid())).set(d));closeM();
+}
+function formP(id){
+ if(!S.clients.length){formC();return}
+ const p=S.projects.find(x=>x.id===id)||{status:'nao',venc:plus(7),pago:false};
+ modal(`<h3>${id?'Editar projeto':'Novo projeto'}</h3><label>Cliente</label><select id="pc">${S.clients.map(c=>`<option value="${c.id}" ${c.id===p.clientId?'selected':''}>${esc(c.nome)}</option>`).join('')}</select>
+ <label>Projeto</label><input id="pn" value="${esc(p.nome)}" placeholder="Ex.: Pacote de Reels do mês">
+ <div class="two"><div><label>Valor (R$)</label><input id="pv" type="number" inputmode="decimal" step="0.01" value="${p.valor??''}"></div><div><label>Vencimento</label><input id="pd" type="date" value="${p.venc||''}"></div></div>
+ <label>Execução</label><select id="pe">${Object.entries(EL).map(e=>`<option value="${e[0]}" ${e[0]===p.status?'selected':''}>${e[1]}</option>`).join('')}</select>
+ <label class="chk"><input id="pp" type="checkbox" ${p.pago?'checked':''}> Pagamento recebido</label>
+ <div class="foot"><button class="btn ghost" onclick="closeM()">Cancelar</button><button class="btn" onclick="saveP('${id||''}')">Salvar projeto</button></div>`);
+}
+function saveP(id){
+ const nome=$('#pn').value.trim();if(!nome){$('#pn').focus();return}
+ const pago=$('#pp').checked,old=S.projects.find(x=>x.id===id)||{};
+ const d={clientId:$('#pc').value,nome,valor:parseFloat($('#pv').value)||0,venc:$('#pd').value,status:$('#pe').value,pago,dataPago:pago?(old.dataPago||today()):''};
+ wr(DB.doc('projects/'+(id||uid())).set(d));closeM();
+}
+function demo(){
+ const a=uid(),b=uid(),w=(c,i,d)=>wr(DB.doc(c+'/'+i).set(d));
+ w('clients',a,{nome:'Marmoraria Pirineus',nicho:'Pedras e mármores',contato:''});
+ w('clients',b,{nome:'Studio Arquitetura',nicho:'Arquitetura',contato:''});
+ w('projects',uid(),{clientId:a,nome:'Pacote de Reels',valor:1200,venc:plus(-3),status:'exec',pago:true,dataPago:plus(-3)});
+ w('projects',uid(),{clientId:a,nome:'Site institucional',valor:2500,venc:plus(-6),status:'exec',pago:false,dataPago:''});
+ w('projects',uid(),{clientId:b,nome:'Gestão de tráfego',valor:900,venc:plus(5),status:'and',pago:false,dataPago:''});
+ w('projects',uid(),{clientId:b,nome:'Identidade visual',valor:1800,venc:plus(15),status:'nao',pago:false,dataPago:''});
+}
+const dt=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)?x:'';
+const norm={clients:(i,d)=>({id:i,nome:String(d.nome||''),nicho:String(d.nicho||''),contato:String(d.contato||'')}),
+ projects:(i,d)=>({id:i,clientId:String(d.clientId||''),nome:String(d.nome||''),valor:Number(d.valor)||0,status:EL[d.status]?d.status:'nao',venc:dt(d.venc),pago:!!d.pago,dataPago:dt(d.dataPago)})};
+(async()=>{
+ render();
+ try{DB=await claude.use('db')}catch(e){}
+ if(!DB){$('#m').innerHTML=ERR;return}
+ const got={};
+ setTimeout(()=>{if(!LOADED)$('#m').innerHTML=ERR},10000);
+ ['clients','projects'].forEach(k=>DB.collection(k).onSnapshot(q=>{S[k]=q.docs.map(d=>norm[k](d.id,d.data()||{}));got[k]=1;LOADED=!!(got.clients&&got.projects);render()},()=>{$('#m').innerHTML=ERR}));
+})();
+</script>
+</body>
+</html>
